@@ -120,7 +120,7 @@
 						computerLevel.options[computerLevel.selectedIndex].text+' volt.';
 						settings.style.visibility=''
                 		randomConfigureGameSettings();
-						return;						
+						return;
 					}
 					statusDiv.innerHTML='időkorlát : '+'&#x25CF;'.repeat(count2);
 					count=count2;
@@ -212,18 +212,18 @@
 		}
 		return bestMoves;
 	}
-	
+
 	function rankMoves(player){
 		if ((player != 1) && (player != 2)){
 			throw "Invalid player";
 		}
 		let bestScore = ({1:Infinity,2:-Infinity})[player];
-		let isMaximizing = bestScore>0;		
+		let isMaximizing = bestScore>0;
 		let scores=[];
 		let a = {};
 		for (let i = 0; i < board.length; i++) {
 		  if (board[i] === '0') {
-		  	board[i] = player; 
+		  	board[i] = player;
 		  	let score = minimax(0, isMaximizing);
 		  	board[i] = '0';
 		  	if (!a[score]){
@@ -287,9 +287,9 @@
 	 }
 	 return getBestMoves;
 	}
-	let calculateMove;	
+	let calculateMoves;	
 	function makeComputerMove() {
-		let moves = calculateMove(players['computer']);
+		let moves = calculateMoves(players['computer']);
 		if (moves.length > 0) {
 		    const randomIndex = Math.floor(Math.random() * moves.length);
 		    const move = moves[randomIndex]; // Véletlenszerűen választunk a lépések közül
@@ -297,7 +297,7 @@
 		}
 	}
 
-    
+
 
     function makeMove(index) {
     	if (cells.gameFinish){
@@ -361,14 +361,14 @@
            characters[players['computer']]='O';
          }        
         }
-        calculateMove = generateCalculateFunction(computerLevel.value)
+        calculateMoves = generateCalculateFunction(computerLevel.value)
         statusDiv.textContent = ''; // Státusz üzenet törlése
         cells.forEach(cell => {
             cell.textContent = ''; // Cellák törlése
         });
         cells.gameFinish=false;
-        gameBoard.style.visibility=''
-        settings.style.visibility='hidden'        
+        gameBoard.style.visibility='';
+        settings.style.visibility='hidden';
         for (let i=0;i<9;i++){
         	let element = document.querySelector(`td[data-index="${i}"]`);
         	if (element.classList.contains("blinking-text")){
@@ -380,10 +380,8 @@
     		makeComputerMove();
     	}
     });
-randomConfigureGameSettings();    
+randomConfigureGameSettings();
 </script>
 
 </body>
 </html>
-
-
